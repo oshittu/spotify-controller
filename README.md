@@ -1,4 +1,4 @@
-awesome vibe coded project #2
+awesome project #2
 if done well this can be MODERN DAY IPOD!!! 
 currently this awesome project displays a cute monkey while controlling spotify playback (CURRENT VERSION: V3)
 
