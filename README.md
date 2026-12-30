@@ -1,6 +1,6 @@
 awesome vibe coded project #2
 if done well this can be MODERN DAY IPOD!!! 
-currently this awesome project displays a cute monkey while controlling spotify playback (CURRENT VERSION: V3)
+currently this awesome project controls spotify track and device playback, as well as  (CURRENT VERSION: V3)
 
 Quick Start (only start Lol)
 1. assemble hardware
@@ -8,8 +8,8 @@ Quick Start (only start Lol)
     uvicorn APIcontrolla:app --host 0.0.0.0 --port 5000
 3. connect pico to wifi if you havent already by running picowifi.py
 4. upload relevant files to pico
-    > STATEMACHINE.py
-    > picowifi.py
+    > STATEMACHINE.py, SYMSCENE.py, HARDWARE.py
+    > picowifi.py, pico_secrets.py
 5. run main.py on the pico
 6. eureka 
 
@@ -29,9 +29,15 @@ V2
 
 V3 
     1. NEW Physical Assembly with Protoboard (no breadboard)    - DONE
-    2. NEW Graphic Interface (State Machines)
+    2. NEW Graphic Interface (State Machines) - Done
         > Plan out 2-3 first layouts
         > implement
         > I want a pixel mapping app/interface that i can use to design my thing pixel by pixel 
           (and import photos etc) and then it'll output the pixel string or wtv it is
-    3. CLEAN UP FILE STRUCTURE OMG
+    3. CLEAN UP FILE STRUCTURE - doneish
+
+V4
+    Summary of what was achieved: """"""""""""""""
+
+    1. MAKE IT BATTERY POWERED
+    2. 

@@ -1,12 +1,14 @@
 import SYMSCENE
 import time
-import HARDWARE, urequests, gc
+import HARDWARE, urequests, gc, picowifi
 
 PAGE_HOME = 0
 PAGE_SETTINGS = 1
 PAGE_QUEUE = 2
 PAGE_LIBRARY = 3
 PAGE_SCREENSAVER = 4
+PAGE_LOAD = 5
+
 SERVER = "http://192.168.1.78:5000"
 
 current_page = PAGE_SCREENSAVER
@@ -44,7 +46,6 @@ def run_home():
         current_page = PAGE_QUEUE
         page_just_changed = True
         time.sleep(0.2)
-
 
 def run_queue():
     if HARDWARE.b0.value():
@@ -100,10 +101,20 @@ def run_screensaver():
         time.sleep(0.2)
 
     if HARDWARE.b5.value():
-        pass
-        # current_page = PAGE_QUEUE
-        # page_just_changed = True
-        # time.sleep(0.2)
+        picowifi.connect()
+        time.sleep(0.2)
+
+def run_loading():
+    global current_page, page_just_changed, currentSong  # mandatory declaration
+        
+    SYMSCENE.drawLoading1()
+    page_just_changed = False
+
+    if(picowifi.isConnected()) :
+        current_page = PAGE_SCREENSAVER
+        page_just_changed = True
+    else:
+        picowifi.connect()
     
 def background_check():
     global current_page, page_just_changed  # mandatory declaration
@@ -143,7 +154,8 @@ def testSpotipyAccess():
 state_machine = {
     PAGE_HOME: run_home,
     PAGE_QUEUE: run_queue,
-    PAGE_SCREENSAVER: run_screensaver
+    PAGE_SCREENSAVER: run_screensaver,
+    PAGE_LOAD: run_loading
 }
 
 def run():
