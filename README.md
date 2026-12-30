@@ -2,6 +2,8 @@ awesome project #2
 if done well this can be MODERN DAY IPOD!!! 
 currently this awesome project displays a cute monkey while controlling spotify playback (CURRENT VERSION: V3)
 
+im working on making it more secure..... utmost priority....
+
 Quick Start (only start Lol)
 1. assemble hardware
 2. start fast api server copy paste this into powershell
