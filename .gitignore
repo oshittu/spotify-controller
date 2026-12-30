@@ -1,5 +1,8 @@
 # Created by venv; see https://docs.python.org/3/library/venv.html
 .env
 pico_secrets.py
+covers/
 .spotify-cache
 __pycache__/
+.cache
+.spotify-cache
